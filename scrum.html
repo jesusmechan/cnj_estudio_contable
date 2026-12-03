@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cómo aplicamos la metodología Scrum en el desarrollo del sitio de CNJ - Integridad Contable: roles, eventos, artefactos, avances y matriz de responsabilidad.">
+  <title>Metodología Scrum | CNJ - Integridad Contable</title>
+  <link rel="icon" type="image/png" href="assets/logo3.png">
+  <link rel="apple-touch-icon" href="assets/logo3.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configuración de Tailwind con la paleta de marca (navy + gold)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: "#243447",
+            gold: "#c9a227",
+            "gold-700": "#a6851c",
+          },
+          fontFamily: {
+            sans: ["Fira Sans", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=52">
+</head>
+<body class="is-loading bg-[#f6f4ef] font-sans text-slate-800">
+
+  <!-- Loader de página -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
+    <div class="page-loader__inner">
+      <div class="page-loader__logo">
+        <span class="page-loader__ring" aria-hidden="true"></span>
+        <img src="assets/logo3.png" alt="">
+      </div>
+      <p class="page-loader__brand">CNJ - Integridad Contable</p>
+      <div class="page-loader__bar" aria-hidden="true"><span></span></div>
+      <span class="sr-only">Cargando página de metodología Scrum...</span>
+    </div>
+  </div>
+
+  <!-- Encabezado y navegación -->
+  <header class="header sticky top-0 z-50 border-b border-transparent bg-white/95 backdrop-blur">
+    <nav class="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-[4%] py-3">
+      <a href="index.html" class="flex min-w-0 items-center gap-3">
+        <img src="assets/logo3.png" alt="Logo CNJ Integridad Contable" class="h-12 w-12 rounded-lg object-contain">
+        <span class="min-w-0">
+          <span class="block truncate font-bold text-navy">CNJ - Integridad Contable</span>
+          <span class="hidden text-xs tracking-wide text-slate-500 sm:block">Confianza y Precisión</span>
+        </span>
+      </a>
+
+      <!-- Botón del menú móvil -->
+      <button id="menuToggle" class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white xl:hidden" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span class="flex flex-col gap-1.5">
+          <span class="block h-0.5 w-5 bg-navy"></span>
+          <span class="block h-0.5 w-5 bg-navy"></span>
+          <span class="block h-0.5 w-5 bg-navy"></span>
+        </span>
+      </button>
+
+      <div id="navbarMain" class="absolute left-0 right-0 top-full z-50 hidden flex-col gap-1 rounded-xl border border-slate-200 bg-white p-3 shadow-xl xl:static xl:flex xl:flex-row xl:items-center xl:gap-5 xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none">
+        <a href="index.html#inicio" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Inicio</a>
+        <a href="nosotros.html" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Nosotros</a>
+        <a href="index.html#servicios" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Servicios</a>
+        <a href="productos.html" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Productos</a>
+        <a href="index.html#video" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Video</a>
+        <a href="index.html#clientes" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Clientes</a>
+        <a href="contacto.html" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Contacto</a>
+        <a href="contacto.html" class="mt-1 inline-flex items-center justify-center rounded-full bg-gold px-5 py-2 text-sm font-semibold text-white transition hover:bg-gold-700 xl:mt-0">Contáctenos</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Portada de la página -->
+  <section id="inicio" class="relative flex min-h-[420px] items-center overflow-hidden bg-navy">
+    <img src="assets/servicios/slider-03.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" aria-hidden="true">
+    <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/60" aria-hidden="true"></div>
+    <div class="relative mx-auto w-full max-w-6xl px-[4%] py-24">
+      <div class="max-w-3xl">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-[#dbb84a]">Metodología ágil</p>
+        <h1 class="mb-5 text-4xl font-bold leading-tight text-white md:text-5xl">Scrum en el desarrollo de CNJ - Integridad Contable</h1>
+        <p class="text-lg leading-relaxed text-white/90">Así organizamos el trabajo de tres integrantes para construir el sitio web por avances: roles, eventos, artefactos y responsabilidades.</p>
+        <nav class="mt-8 flex flex-wrap gap-3 text-sm font-semibold" aria-label="Secciones de la página">
+          <a href="#fundamentos" class="rounded-full border border-white/30 px-4 py-2 text-white transition hover:border-gold hover:text-gold">Fundamentos</a>
+          <a href="#roles" class="rounded-full border border-white/30 px-4 py-2 text-white transition hover:border-gold hover:text-gold">Roles</a>
+          <a href="#eventos" class="rounded-full border border-white/30 px-4 py-2 text-white transition hover:border-gold hover:text-gold">Eventos</a>
+          <a href="#avances" class="rounded-full border border-white/30 px-4 py-2 text-white transition hover:border-gold hover:text-gold">Avances</a>
+          <a href="#artefactos" class="rounded-full border border-white/30 px-4 py-2 text-white transition hover:border-gold hover:text-gold">Artefactos</a>
+          <a href="#raci" class="rounded-full border border-white/30 px-4 py-2 text-white transition hover:border-gold hover:text-gold">Matriz RACI</a>
+          <a href="#mejoras" class="rounded-full border border-white/30 px-4 py-2 text-white transition hover:border-gold hover:text-gold">Mejoras</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fundamentos de Scrum -->
+  <section class="bg-white py-20" id="fundamentos">
+    <div class="mx-auto max-w-6xl px-[4%]">
+      <header class="mb-10 max-w-2xl">
+        <span class="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-gold">Fundamentos</span>
+        <h2 class="text-3xl font-bold text-navy">¿Qué es Scrum?</h2>
+        <p class="mt-3 text-slate-500">Scrum es un marco de trabajo ágil. Permite construir un producto en iteraciones cortas, llamadas sprints, y entregar un incremento funcional al final de cada una.</p>
+      </header>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200 bg-[#f6f4ef] p-7">
+          <h3 class="mb-3 text-xl font-bold text-navy">Transparencia</h3>
+          <p class="text-slate-600">El avance, los pendientes y los problemas son visibles para todo el equipo. Por eso usamos tablas de tareas y una matriz de responsabilidades compartida.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-[#f6f4ef] p-7">
+          <h3 class="mb-3 text-xl font-bold text-navy">Inspección</h3>
+          <p class="text-slate-600">El sitio y el trabajo del equipo deben revisarse con frecuencia. Cada avance debería validarse antes de darlo por terminado.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-[#f6f4ef] p-7">
+          <h3 class="mb-3 text-xl font-bold text-navy">Adaptación</h3>
+          <p class="text-slate-600">Si algo no funciona, ajustamos el plan en el siguiente sprint. Por ejemplo, el sitio pasó de HTML puro a Tailwind CSS en el Avance 2.</p>
+        </article>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl bg-navy p-8 text-white">
+          <h3 class="mb-3 text-lg font-bold text-[#dbb84a]">Valores de Scrum</h3>
+          <ul class="list-inside list-disc space-y-2 text-white/90">
+            <li>Compromiso</li>
+            <li>Enfoque</li>
+            <li>Apertura</li>
+            <li>Respeto</li>
+            <li>Coraje</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-8">
+          <h3 class="mb-3 text-lg font-bold text-navy">Los tres pilares en una frase</h3>
+          <p class="text-slate-600">Lo que no se ve no se puede inspeccionar, y lo que no se inspecciona no se puede adaptar. Scrum busca que el equipo vea su avance real, lo revise y mejore en cada iteración.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roles del equipo -->
+  <section class="bg-[#f6f4ef] py-20" id="roles">
+    <div class="mx-auto max-w-6xl px-[4%]">
+      <header class="mb-10 max-w-2xl">
+        <span class="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-gold">Equipo Scrum</span>
+        <h2 class="text-3xl font-bold text-navy">Roles y responsabilidades</h2>
+        <p class="mt-3 text-slate-500">Scrum define tres roles. En nuestro equipo de tres integrantes, algunos roles se combinan.</p>
+      </header>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <article class="flex flex-col rounded-2xl bg-white p-7 shadow-sm">
+          <span class="mb-4 inline-block w-fit rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-800">Por definir</span>
+          <h3 class="mb-2 text-xl font-bold text-navy">Product Owner</h3>
+          <p class="mb-4 text-slate-600">Define qué se construye y en qué orden. Es responsable del Product Backlog y decide las prioridades de cada avance.</p>
+          <p class="mt-auto rounded-lg bg-[#f6f4ef] p-4 text-sm text-slate-600"><strong class="text-navy">En nuestro proyecto:</strong> no aparece asignado de forma explícita. Recomendamos designar a un integrante para este rol.</p>
+        </article>
+
+        <article class="flex flex-col rounded-2xl bg-white p-7 shadow-sm">
+          <span class="mb-4 inline-block w-fit rounded-full bg-navy/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-navy">Asignado</span>
+          <h3 class="mb-2 text-xl font-bold text-navy">Scrum Master</h3>
+          <p class="mb-4 text-slate-600">Asegura que el equipo siga Scrum, facilita los eventos y elimina impedimentos. No dirige al equipo: lo acompaña.</p>
+          <p class="mt-auto rounded-lg bg-[#f6f4ef] p-4 text-sm text-slate-600"><strong class="text-navy">En nuestro proyecto:</strong> Jesús Manuel Mechan Gonzales, como "Organizador / Líder". También participa como desarrollador, así que combina ambos roles.</p>
+        </article>
+
+        <article class="flex flex-col rounded-2xl bg-white p-7 shadow-sm">
+          <span class="mb-4 inline-block w-fit rounded-full bg-navy/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-navy">Asignado</span>
+          <h3 class="mb-2 text-xl font-bold text-navy">Equipo de desarrollo</h3>
+          <p class="mb-4 text-slate-600">Construye el incremento en cada sprint. Idealmente, sus integrantes pueden trabajar en cualquier parte del producto.</p>
+          <p class="mt-auto rounded-lg bg-[#f6f4ef] p-4 text-sm text-slate-600"><strong class="text-navy">En nuestro proyecto:</strong> los tres integrantes. Jesús Anthony Pantoja Barrial trabaja en frontend y Jeremy Nicolas Chiuyari Sanchez en backend.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eventos Scrum -->
+  <section class="bg-white py-20" id="eventos">
+    <div class="mx-auto max-w-6xl px-[4%]">
+      <header class="mb-10 max-w-2xl">
+        <span class="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-gold">Ceremonias</span>
+        <h2 class="text-3xl font-bold text-navy">Eventos de Scrum</h2>
+        <p class="mt-3 text-slate-500">Los eventos crean el ritmo de trabajo. Cada uno tiene un propósito concreto.</p>
+      </header>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200 p-7">
+          <h3 class="mb-2 text-lg font-bold text-navy">Sprint</h3>
+          <p class="mb-4 text-sm text-slate-600">Iteración de duración fija en la que se produce un incremento utilizable. Engloba a todos los demás eventos.</p>
+          <p class="text-sm text-slate-600"><strong class="text-gold-700">En el proyecto:</strong> cada avance (1 a 4) funciona como un sprint.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 p-7">
+          <h3 class="mb-2 text-lg font-bold text-navy">Sprint Planning</h3>
+          <p class="mb-4 text-sm text-slate-600">Se define la meta del sprint y qué tareas entran en él, con una estimación de trabajo.</p>
+          <p class="text-sm text-slate-600"><strong class="text-gold-700">En el proyecto:</strong> el resultado de esta planificación es la matriz de responsabilidad de cada avance.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 p-7">
+          <h3 class="mb-2 text-lg font-bold text-navy">Daily Scrum</h3>
+          <p class="mb-4 text-sm text-slate-600">Reunión breve, de unos 15 minutos, para sincronizar el trabajo. Cada integrante responde qué hizo, qué hará y qué lo bloquea.</p>
+          <p class="text-sm text-slate-600"><strong class="text-gold-700">En el proyecto:</strong> recomendamos registrar brevemente cada reunión para dejar evidencia.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 p-7">
+          <h3 class="mb-2 text-lg font-bold text-navy">Sprint Review</h3>
+          <p class="mb-4 text-sm text-slate-600">Se muestra el incremento terminado a los interesados para recibir retroalimentación.</p>
+          <p class="text-sm text-slate-600"><strong class="text-gold-700">En el proyecto:</strong> la revisión del avance con el docente o con el "cliente" (empresa CNJ) cumple esta función.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 p-7 lg:col-span-2">
+          <h3 class="mb-2 text-lg font-bold text-navy">Sprint Retrospective</h3>
+          <p class="mb-4 text-sm text-slate-600">El equipo revisa cómo trabajó durante el sprint: qué funcionó, qué no y qué cambiará en el siguiente.</p>
+          <p class="text-sm text-slate-600"><strong class="text-gold-700">En el proyecto:</strong> al cerrar cada avance conviene anotar tres puntos: qué salió bien, qué mejorar y qué acción tomar en el siguiente avance.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avances como sprints -->
+  <section class="bg-[#f6f4ef] py-20" id="avances">
+    <div class="mx-auto max-w-6xl px-[4%]">
+      <header class="mb-10 max-w-2xl">
+        <span class="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-gold">Línea de tiempo</span>
+        <h2 class="text-3xl font-bold text-navy">Avances del proyecto como sprints</h2>
+        <p class="mt-3 text-slate-500">Cada avance entrega un incremento funcional del sitio web.</p>
+      </header>
+
+      <ol class="relative space-y-8 border-l-2 border-gold pl-8">
+        <li class="relative">
+          <span class="absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold" aria-hidden="true"></span>
+          <p class="text-sm font-semibold uppercase tracking-wide text-gold-700">Avance 1 · Sprint 1</p>
+          <h3 class="mb-2 text-xl font-bold text-navy">Página de inicio</h3>
+          <p class="text-slate-600">Navbar, portada, sección Nosotros, tres servicios con precio, video institucional, clientes referenciales y footer. Archivo: <code class="rounded bg-white px-1.5 py-0.5 text-sm">index.html</code>.</p>
+        </li>
+        <li class="relative">
+          <span class="absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold" aria-hidden="true"></span>
+          <p class="text-sm font-semibold uppercase tracking-wide text-gold-700">Avance 2 · Sprint 2</p>
+          <h3 class="mb-2 text-xl font-bold text-navy">Pantalla de productos</h3>
+          <p class="text-slate-600">Migración a Tailwind CSS, catálogo de 20 o más servicios, slider de 3 a 5 imágenes, búsqueda dinámica y estática, y filtros por categoría. Archivo: <code class="rounded bg-white px-1.5 py-0.5 text-sm">productos.html</code>.</p>
+        </li>
+        <li class="relative">
+          <span class="absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold" aria-hidden="true"></span>
+          <p class="text-sm font-semibold uppercase tracking-wide text-gold-700">Avance 3 · Sprint 3</p>
+          <h3 class="mb-2 text-xl font-bold text-navy">Nosotros y cambios del sitio</h3>
+          <p class="text-slate-600">Organigrama, directorio de desarrolladores, currículums de los tres integrantes, matriz de responsabilidad, formulario de contacto con validaciones y loader de página. Archivos: <code class="rounded bg-white px-1.5 py-0.5 text-sm">nosotros.html</code>, <code class="rounded bg-white px-1.5 py-0.5 text-sm">contacto.html</code> y los CV.</p>
+        </li>
+        <li class="relative">
+          <span class="absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold" aria-hidden="true"></span>
+          <p class="text-sm font-semibold uppercase tracking-wide text-gold-700">Avance 4 · Sprint 4 · Finalizado</p>
+          <h3 class="mb-2 text-xl font-bold text-navy">Backend, asistente virtual, carrito y administración</h3>
+          <p class="mb-3 text-slate-600">Funciones que se encuentran en el código del proyecto:</p>
+          <ul class="list-inside list-disc space-y-1 text-sm text-slate-600">
+            <li>Servidor Node.js que sirve el sitio y expone la API (<code>server.js</code>).</li>
+            <li>Asistente virtual con Gemini que responde consultas y recomienda servicios (<code>chatbot.js</code>).</li>
+            <li>Carrito de compras con cobro mediante Mercado Pago (<code>cart.js</code>).</li>
+            <li>Panel administrativo con inicio de sesión (<code>admin.html</code>, <code>admin-login.html</code>, <code>admin.js</code>).</li>
+            <li>Gestión de datos del sitio (<code>store.js</code>).</li>
+          </ul>
+          <p class="mt-3 text-xs text-slate-500">Este avance no tiene tareas registradas en la matriz de responsabilidad.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Artefactos Scrum -->
+  <section class="bg-white py-20" id="artefactos">
+    <div class="mx-auto max-w-6xl px-[4%]">
+      <header class="mb-10 max-w-2xl">
+        <span class="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-gold">Artefactos</span>
+        <h2 class="text-3xl font-bold text-navy">Información que guía el trabajo</h2>
+        <p class="mt-3 text-slate-500">Scrum define tres artefactos. Cada uno responde a una pregunta distinta.</p>
+      </header>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200 p-7">
+          <h3 class="mb-2 text-lg font-bold text-navy">Product Backlog</h3>
+          <p class="mb-4 text-sm text-slate-600">Lista ordenada de todo lo que el sitio debe tener. Se detectaron estas funciones en el código:</p>
+          <ul class="list-inside list-disc space-y-1.5 text-sm text-slate-600">
+            <li>Página de inicio y Nosotros</li>
+            <li>Catálogo de productos con búsqueda y filtros</li>
+            <li>Formulario de contacto con validaciones</li>
+            <li>Carrito de compras (<code>cart.js</code>)</li>
+            <li>Panel administrativo (<code>admin.html</code>, <code>admin-login.html</code>)</li>
+            <li>Chatbot de atención (<code>chatbot.js</code>)</li>
+            <li>Gestión de datos del sitio (<code>store.js</code>)</li>
+          </ul>
+          <p class="mt-4 text-xs text-slate-500">Estos elementos existen, pero no están ordenados por prioridad en un documento formal.</p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 p-7">
+          <h3 class="mb-2 text-lg font-bold text-navy">Sprint Backlog</h3>
+          <p class="mb-4 text-sm text-slate-600">Tareas que el equipo se compromete a completar en el avance. Hoy se representa con la matriz de responsabilidad (RACI) de la página Nosotros.</p>
+          <p class="text-sm text-slate-600"><a href="nosotros.html#matriz" class="font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4 hover:text-gold">Ver la matriz en Nosotros</a></p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 p-7">
+          <h3 class="mb-2 text-lg font-bold text-navy">Incremento</h3>
+          <p class="mb-4 text-sm text-slate-600">Suma de todo lo terminado en el sprint. Debe funcionar y estar listo para revisión.</p>
+          <p class="text-sm text-slate-600"><strong class="text-gold-700">En el proyecto:</strong> cada avance entrega páginas funcionales del sitio web.</p>
+        </article>
+      </div>
+
+      <div class="mt-10 rounded-2xl bg-[#f6f4ef] p-8">
+        <h3 class="mb-4 text-xl font-bold text-navy">Definición de terminado (Definition of Done)</h3>
+        <p class="mb-5 text-slate-600">Lista de criterios que debe cumplir una tarea para considerarse terminada. Propuesta para el proyecto:</p>
+        <ul class="grid gap-3 text-slate-600 md:grid-cols-2">
+          <li class="flex gap-3"><span class="font-bold text-gold">✓</span> La página se ve bien en escritorio y en móvil.</li>
+          <li class="flex gap-3"><span class="font-bold text-gold">✓</span> No hay errores en la consola del navegador.</li>
+          <li class="flex gap-3"><span class="font-bold text-gold">✓</span> Los enlaces del menú y del footer funcionan.</li>
+          <li class="flex gap-3"><span class="font-bold text-gold">✓</span> Las imágenes cargan y tienen texto alternativo.</li>
+          <li class="flex gap-3"><span class="font-bold text-gold">✓</span> Un integrante distinto a quien hizo la tarea la revisó.</li>
+          <li class="flex gap-3"><span class="font-bold text-gold">✓</span> El Aprobador de la tarea dio su visto bueno.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Matriz RACI: resumen y hallazgos -->
+  <section class="bg-[#f6f4ef] py-20" id="raci">
+    <div class="mx-auto max-w-6xl px-[4%]">
+      <header class="mb-10 max-w-2xl">
+        <span class="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-gold">Responsabilidades</span>
+        <h2 class="text-3xl font-bold text-navy">Resumen de la matriz RACI</h2>
+        <p class="mt-3 text-slate-500">La matriz asigna a cada tarea un nivel por integrante: <strong>R</strong> Responsable, <strong>A</strong> Aprobador, <strong>C</strong> Consultado e <strong>I</strong> Informado.</p>
+      </header>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div class="rounded-2xl bg-white p-7 shadow-sm">
+          <p class="text-sm font-semibold text-slate-500">Jesús Manuel Mechan Gonzales</p>
+          <p class="mt-2 text-4xl font-bold text-navy">4 <span class="text-base font-medium text-slate-500">R</span></p>
+          <p class="mt-1 text-4xl font-bold text-gold-700">5 <span class="text-base font-medium text-slate-500">A</span></p>
+        </div>
+        <div class="rounded-2xl bg-white p-7 shadow-sm">
+          <p class="text-sm font-semibold text-slate-500">Jesús Anthony Pantoja Barrial</p>
+          <p class="mt-2 text-4xl font-bold text-navy">5 <span class="text-base font-medium text-slate-500">R</span></p>
+          <p class="mt-1 text-4xl font-bold text-gold-700">0 <span class="text-base font-medium text-slate-500">A</span></p>
+        </div>
+        <div class="rounded-2xl bg-white p-7 shadow-sm">
+          <p class="text-sm font-semibold text-slate-500">Jeremy Nicolas Chiuyari Sanchez</p>
+          <p class="mt-2 text-4xl font-bold text-navy">5 <span class="text-base font-medium text-slate-500">R</span></p>
+          <p class="mt-1 text-4xl font-bold text-gold-700">1 <span class="text-base font-medium text-slate-500">A</span></p>
+        </div>
+      </div>
+
+      <div class="mt-8 rounded-2xl border-l-4 border-gold bg-white p-7 shadow-sm">
+        <h3 class="mb-3 text-lg font-bold text-navy">Hallazgo: tareas sin Aprobador</h3>
+        <p class="text-slate-600">Cada una de las 14 tareas tiene exactamente un Responsable, lo cual es correcto. Sin embargo, <strong>8 de las 14 tareas no tienen Aprobador</strong>. En la práctica, nadie valida formalmente esas entregas antes de darlas por terminadas.</p>
+        <p class="mt-3 text-slate-600">Buena práctica: asignar exactamente un Aprobador por tarea. Así cada entrega tiene una revisión clara.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mejoras recomendadas -->
+  <section class="bg-white py-20" id="mejoras">
+    <div class="mx-auto max-w-6xl px-[4%]">
+      <header class="mb-10 max-w-2xl">
+        <span class="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-gold">Próximos pasos</span>
+        <h2 class="text-3xl font-bold text-navy">Mejoras recomendadas</h2>
+        <p class="mt-3 text-slate-500">Acciones concretas para aplicar Scrum de forma más completa en los próximos avances.</p>
+      </header>
+
+      <ol class="grid gap-6 md:grid-cols-2">
+        <li class="flex gap-4 rounded-2xl border border-slate-200 p-6">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-bold text-white">1</span>
+          <div>
+            <h3 class="mb-1 font-bold text-navy">Designar un Product Owner</h3>
+            <p class="text-sm text-slate-600">Un integrante asume la prioridad del producto y lo deja escrito en el README.</p>
+          </div>
+        </li>
+        <li class="flex gap-4 rounded-2xl border border-slate-200 p-6">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-bold text-white">2</span>
+          <div>
+            <h3 class="mb-1 font-bold text-navy">Asignar un Aprobador a cada tarea</h3>
+            <p class="text-sm text-slate-600">Completar las 8 tareas que no lo tienen en la matriz RACI.</p>
+          </div>
+        </li>
+        <li class="flex gap-4 rounded-2xl border border-slate-200 p-6">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-bold text-white">3</span>
+          <div>
+            <h3 class="mb-1 font-bold text-navy">Escribir historias de usuario</h3>
+            <p class="text-sm text-slate-600">Formato "Como cliente de una MYPE, quiero buscar un servicio para…", con criterios de aceptación verificables.</p>
+          </div>
+        </li>
+        <li class="flex gap-4 rounded-2xl border border-slate-200 p-6">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-bold text-white">4</span>
+          <div>
+            <h3 class="mb-1 font-bold text-navy">Definir una meta por avance</h3>
+            <p class="text-sm text-slate-600">Una frase que resuma lo que debe quedar funcionando al final del sprint, por ejemplo "catálogo con búsqueda y filtros operativos".</p>
+          </div>
+        </li>
+        <li class="flex gap-4 rounded-2xl border border-slate-200 p-6">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-bold text-white">5</span>
+          <div>
+            <h3 class="mb-1 font-bold text-navy">Registrar los eventos</h3>
+            <p class="text-sm text-slate-600">Anotar brevemente los daily scrums y las retrospectivas para dejar evidencia del proceso.</p>
+          </div>
+        </li>
+        <li class="flex gap-4 rounded-2xl border border-slate-200 p-6">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-bold text-white">6</span>
+          <div>
+            <h3 class="mb-1 font-bold text-navy">Repartir el rol de Product Owner y Scrum Master</h3>
+            <p class="text-sm text-slate-600">Hoy el líder concentra coordinación y desarrollo. Separar roles reduce la carga y mejora la revisión cruzada.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="relative border-t border-slate-200 bg-white pt-16">
+    <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-[#dbb84a] to-transparent"></div>
+    <div class="mx-auto grid max-w-6xl gap-10 px-[4%] pb-10 lg:grid-cols-3">
+      <div>
+        <a href="index.html" class="mb-5 inline-flex items-center gap-3">
+          <img src="assets/logo3.png" alt="Logo CNJ" class="h-12 w-12 rounded-lg object-contain">
+          <span>
+            <span class="block font-bold text-navy">CNJ - Integridad Contable</span>
+            <span class="text-xs text-slate-500">Confianza y Precisión</span>
+          </span>
+        </a>
+        <p class="mb-2 mt-6 text-sm text-slate-500">Redes sociales</p>
+        <div class="mb-6 flex gap-2">
+          <a href="https://www.facebook.com/CNJIntegridadContable" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f6f4ef]" aria-label="Facebook">
+            <img src="assets/red-facebook.png" alt="" class="h-5 w-5">
+          </a>
+          <a href="https://www.instagram.com/cnjintegridadcontable" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f6f4ef]" aria-label="Instagram">
+            <img src="assets/red-instagram.png" alt="" class="h-5 w-5">
+          </a>
+          <a href="https://www.linkedin.com/company/cnj-integridad-contable" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f6f4ef]" aria-label="LinkedIn">
+            <img src="assets/red-linkedin.png" alt="" class="h-5 w-5">
+          </a>
+        </div>
+        <a href="https://www.utp.edu.pe" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3">
+          <img src="assets/logo_utp.png" alt="Logo Universidad Tecnológica del Perú" class="h-10 w-10 object-contain">
+          <span class="text-sm text-slate-500">
+            <strong class="block text-navy">Universidad Tecnológica del Perú</strong>
+            Marcos de Desarrollo Web — 48308
+          </span>
+        </a>
+      </div>
+      <div>
+        <h4 class="mb-4 text-xs font-bold uppercase tracking-widest text-navy">Contacto integrante</h4>
+        <ul class="space-y-4">
+          <li>
+            <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gold">Nombre</span>
+            <span>Jesús Manuel Mechan Gonzales</span>
+          </li>
+          <li>
+            <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gold">Correo</span>
+            <a href="mailto:u24254910@utp.edu.pe" class="hover:text-gold">u24254910@utp.edu.pe</a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-4 text-xs font-bold uppercase tracking-widest text-navy">Páginas del rubro</h4>
+        <div class="flex flex-col gap-3">
+          <a href="https://www.pwc.com/pe.html" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-semibold text-navy hover:text-gold">
+            <img src="assets/logo_pwc.png" alt="Logo PwC Perú" class="h-9 w-9 object-contain">
+            <span>PwC Perú</span>
+          </a>
+          <a href="https://www.ey.com/es_pe" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-semibold text-navy hover:text-gold">
+            <img src="assets/logo_ey.png" alt="Logo EY Perú" class="h-9 w-9 object-contain">
+            <span>EY Perú</span>
+          </a>
+          <a href="https://kpmg.com/pe/es/home.html" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-semibold text-navy hover:text-gold">
+            <img src="assets/logo_kpmg.png" alt="Logo KPMG Perú" class="h-9 w-9 object-contain">
+            <span>KPMG Perú</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="bg-[#f6f4ef] py-4 text-center text-sm text-slate-500">
+      <p>&copy; <span id="currentYear"></span> CNJ - Integridad Contable. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botón para volver arriba -->
+  <a href="#inicio" class="back-to-top fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold bg-navy text-white" id="backToTop" aria-label="Volver al inicio" title="Volver al inicio">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+
+  <script src="js/main.js?v=11"></script>
+</body>
+</html>
