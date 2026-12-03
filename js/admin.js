@@ -7,6 +7,13 @@
 (function () {
   'use strict';
 
+  // Tipografía global de los gráficos (ejes, leyendas y etiquetas) para que se lean mejor
+  if (window.Chart) {
+    Chart.defaults.font.family = 'Inter, ui-sans-serif, system-ui, sans-serif';
+    Chart.defaults.font.size = 12;
+    Chart.defaults.color = '#475569';
+  }
+
   const session = window.CNJStore ? CNJStore.requireAdmin('admin-login.html') : null;
   if (!session) return;
 
@@ -451,8 +458,8 @@
             </div>
             <button type="button" data-go="requests" class="text-xs font-medium text-navy hover:underline">Ver</button>
           </div>
-          <div class="relative px-3 pb-4 pt-3 sm:px-5">
-            <canvas id="dashDonutChart" height="210"></canvas>
+          <div class="relative h-56 px-3 pb-4 pt-3 sm:px-5">
+            <canvas id="dashDonutChart"></canvas>
           </div>
         </section>
 
@@ -480,8 +487,8 @@
             </div>
             <button type="button" data-go="reports" class="text-xs font-medium text-navy hover:underline">Ir a reportes</button>
           </div>
-          <div class="px-3 pb-4 pt-3 sm:px-5">
-            <canvas id="dashFinanceChart" height="210"></canvas>
+          <div class="relative h-56 px-3 pb-4 pt-3 sm:px-5">
+            <canvas id="dashFinanceChart"></canvas>
           </div>
         </section>
 
@@ -493,8 +500,8 @@
             </div>
             <button type="button" data-go="requests" class="text-xs font-medium text-navy hover:underline">Ir a solicitudes</button>
           </div>
-          <div class="px-3 pb-4 pt-3 sm:px-5">
-            <canvas id="dashStatusChart" height="90"></canvas>
+          <div class="relative h-56 px-3 pb-4 pt-3 sm:px-5">
+            <canvas id="dashStatusChart"></canvas>
           </div>
         </section>
       </div>
@@ -519,7 +526,9 @@
           ],
         },
         options: {
+          // La altura la controla el contenedor (h-56), no la proporción automática
           responsive: true,
+          maintainAspectRatio: false,
           cutout: '66%',
           plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 12 } } } },
         },
@@ -542,7 +551,9 @@
           ],
         },
         options: {
+          // La altura la controla el contenedor (h-56), no la proporción automática
           responsive: true,
+          maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
             x: { grid: { display: false } },
@@ -561,7 +572,9 @@
           datasets: [{ label: 'Solicitudes', data: statusCounts, backgroundColor: '#0369a1', borderRadius: 6, maxBarSize: 32 }],
         },
         options: {
+          // La altura la controla el contenedor (h-56), no la proporción automática
           responsive: true,
+          maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
             x: { grid: { display: false } },
@@ -641,8 +654,15 @@
 
     bindPagination('services', () => renderServices(searchQuery));
     document.getElementById('svcSearch').addEventListener('input', (e) => {
+      const { value, selectionStart, selectionEnd } = e.target;
       paginationState.services.page = 1;
-      renderServices(e.target.value);
+      renderServices(value);
+      // Restaura el foco y la posición del cursor tras volver a renderizar la tabla
+      const input = document.getElementById('svcSearch');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(selectionStart ?? value.length, selectionEnd ?? value.length);
+      }
     });
     document.getElementById('btnNewService').addEventListener('click', () => openServiceForm(null));
     contentEl.querySelectorAll('[data-edit-svc]').forEach((b) =>
@@ -832,8 +852,15 @@
 
     bindPagination('clients', () => renderClients(searchQuery));
     document.getElementById('cliSearch').addEventListener('input', (e) => {
+      const { value, selectionStart, selectionEnd } = e.target;
       paginationState.clients.page = 1;
-      renderClients(e.target.value);
+      renderClients(value);
+      // Restaura el foco y la posición del cursor tras volver a renderizar la tabla
+      const input = document.getElementById('cliSearch');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(selectionStart ?? value.length, selectionEnd ?? value.length);
+      }
     });
     document.getElementById('btnNewClient').addEventListener('click', () => openClientForm(null));
     contentEl.querySelectorAll('[data-edit-cli]').forEach((b) =>
@@ -1092,30 +1119,45 @@
         <button type="button" id="btnNewPromo" class="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-hover">+ Nueva promoción</button>
       </div>
       <div class="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-        <div class="grid gap-4 p-4 md:grid-cols-2">
-          ${
-            meta.slice.length
-              ? meta.slice
-                  .map(
-                    (p) => `
-            <div class="rounded-xl border border-line bg-surface/40 p-4">
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="font-semibold text-navy">${p.name}</h3>
-                <span class="inline-block rounded-md px-2 py-0.5 text-xs font-medium ${p.isActive ? 'bg-ok-soft text-ok' : 'bg-slate-100 text-muted'}">${p.isActive ? 'Activa' : 'Inactiva'}</span>
-              </div>
-              <p class="mt-2 text-xs text-slate-600">${p.description}</p>
-              <p class="mt-2 text-xs font-medium text-info">${p.benefitText || ''}</p>
-              <p class="mt-1 text-xs text-muted">Vigencia: ${p.startDate} al ${p.endDate}</p>
-              <div class="mt-4 flex gap-3 border-t border-line pt-3 text-xs font-medium">
-                <button type="button" data-edit-promo="${p.id}" class="text-navy hover:underline">Editar</button>
-                <button type="button" data-toggle-promo="${p.id}" class="${p.isActive ? 'text-danger hover:underline' : 'text-ok hover:underline'}">${p.isActive ? 'Desactivar' : 'Activar'}</button>
-              </div>
-            </div>
-          `
-                  )
-                  .join('')
-              : '<p class="col-span-full py-6 text-center text-sm text-muted">No se encontraron promociones.</p>'
-          }
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              <tr>
+                <th class="px-4 py-3">Promoción</th>
+                <th class="px-4 py-3">Beneficio</th>
+                <th class="px-4 py-3">Vigencia</th>
+                <th class="px-4 py-3">Estado</th>
+                <th class="px-4 py-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              ${
+                meta.slice.length
+                  ? meta.slice
+                      .map(
+                        (p) => `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3">
+                      <p class="font-medium text-navy">${p.name}</p>
+                      <p class="mt-0.5 max-w-xs text-xs text-slate-600">${p.description || ''}</p>
+                    </td>
+                    <td class="px-4 py-3 font-medium text-info">${p.benefitText || ''}</td>
+                    <td class="whitespace-nowrap px-4 py-3 text-slate-600">${p.startDate} al ${p.endDate}</td>
+                    <td class="px-4 py-3">
+                      <span class="inline-block rounded-md px-2 py-0.5 text-xs font-medium ${p.isActive ? 'bg-ok-soft text-ok' : 'bg-slate-100 text-muted'}">${p.isActive ? 'Activa' : 'Inactiva'}</span>
+                    </td>
+                    <td class="whitespace-nowrap px-4 py-3 text-right space-x-2">
+                      <button type="button" data-edit-promo="${p.id}" class="text-xs font-medium text-navy hover:underline">Editar</button>
+                      <button type="button" data-toggle-promo="${p.id}" class="text-xs font-medium ${p.isActive ? 'text-danger hover:underline' : 'text-ok hover:underline'}">${p.isActive ? 'Desactivar' : 'Activar'}</button>
+                    </td>
+                  </tr>
+                `
+                      )
+                      .join('')
+                  : '<tr><td colspan="5" class="px-4 py-8 text-center text-sm text-muted">No se encontraron promociones.</td></tr>'
+              }
+            </tbody>
+          </table>
         </div>
         ${renderPaginationBar(meta, 'promotions')}
       </div>
@@ -1123,8 +1165,15 @@
 
     bindPagination('promotions', () => renderPromotions(searchQuery));
     document.getElementById('promoSearch').addEventListener('input', (e) => {
+      const { value, selectionStart, selectionEnd } = e.target;
       paginationState.promotions.page = 1;
-      renderPromotions(e.target.value);
+      renderPromotions(value);
+      // Restaura el foco y la posición del cursor tras volver a renderizar la tabla
+      const input = document.getElementById('promoSearch');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(selectionStart ?? value.length, selectionEnd ?? value.length);
+      }
     });
     document.getElementById('btnNewPromo').addEventListener('click', () => openPromoForm(null));
     contentEl.querySelectorAll('[data-edit-promo]').forEach((b) =>
@@ -1655,11 +1704,15 @@
       <div class="grid gap-6 lg:grid-cols-2">
         <div class="rounded-2xl border border-slate-200 bg-white p-5">
           <h3 class="mb-3 text-sm font-bold text-navy">4.1 Ventas por mes</h3>
-          <canvas id="repSalesMonthChart" height="180"></canvas>
+          <div class="relative h-64">
+            <canvas id="repSalesMonthChart"></canvas>
+          </div>
         </div>
         <div class="rounded-2xl border border-slate-200 bg-white p-5">
           <h3 class="mb-3 text-sm font-bold text-navy">4.2 Ventas vs. Gastos</h3>
-          <canvas id="repSalesExpensesChart" height="180"></canvas>
+          <div class="relative h-64">
+            <canvas id="repSalesExpensesChart"></canvas>
+          </div>
         </div>
         <div class="rounded-2xl border border-slate-200 bg-white p-5">
           <h3 class="mb-3 text-sm font-bold text-navy">4.3 Ventas por servicio</h3>
@@ -1703,7 +1756,8 @@
           labels: monthLabels,
           datasets: [{ label: 'Ventas (S/)', data: salesByMonth, backgroundColor: '#0f172a', borderRadius: 6 }],
         },
-        options: { responsive: true },
+        // La altura la controla el contenedor (h-64), no la proporción automática
+        options: { responsive: true, maintainAspectRatio: false },
       })
     );
 
@@ -1717,7 +1771,8 @@
             { label: 'Gastos (S/)', data: expensesByMonth, borderColor: '#0f172a', backgroundColor: 'rgba(15,23,42,0.08)', tension: 0.3, fill: true },
           ],
         },
-        options: { responsive: true },
+        // La altura la controla el contenedor (h-64), no la proporción automática
+        options: { responsive: true, maintainAspectRatio: false },
       })
     );
 
