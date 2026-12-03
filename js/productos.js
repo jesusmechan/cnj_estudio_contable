@@ -1,17 +1,29 @@
 // Servicios activos obtenidos dinámicamente desde CNJStore (misma fuente que admin.html)
-const servicios = (window.CNJStore ? window.CNJStore.getServices(true) : []).map((s) => ({
-  id: s.id,
-  nombre: s.name,
-  categoria: s.category,
-  descripcion: s.description,
-  precio: s.pricingMode === "FIXED" ? Number(s.price || 0) : null,
-  descuento: Math.min(100, Math.max(0, Number(s.discountPercent || 0))),
-  pricingMode: s.pricingMode || "FIXED",
-  unidad: s.unit || "mes",
-  imagen: s.image || "assets/servicios/servicio-01.jpg",
-  imagenSlider: s.sliderImage || s.image || "assets/servicios/slider-01.jpg",
-  destacado: Boolean(s.isFeatured),
-}));
+const servicios = (window.CNJStore ? window.CNJStore.getServices(true) : []).map((s) => {
+  const pricing = window.CNJStore
+    ? window.CNJStore.getEffectiveServicePricing(s)
+    : {
+        basePrice: Number(s.price || 0),
+        finalPrice: Number(s.price || 0),
+        discountPercent: Math.min(100, Math.max(0, Number(s.discountPercent || 0))),
+        campaign: null,
+      };
+  return {
+    id: s.id,
+    nombre: s.name,
+    categoria: s.category,
+    descripcion: s.description,
+    precio: s.pricingMode === "FIXED" ? pricing.basePrice : null,
+    precioFinal: s.pricingMode === "FIXED" ? pricing.finalPrice : null,
+    descuento: pricing.discountPercent,
+    campana: pricing.campaign ? pricing.campaign.name : null,
+    pricingMode: s.pricingMode || "FIXED",
+    unidad: s.unit || "mes",
+    imagen: s.image || "assets/servicios/servicio-01.jpg",
+    imagenSlider: s.sliderImage || s.image || "assets/servicios/slider-01.jpg",
+    destacado: Boolean(s.isFeatured),
+  };
+});
 
 const categorias = ["Todas", ...new Set(servicios.map((servicio) => servicio.categoria))];
 
@@ -69,9 +81,8 @@ const formatPrecio = (servicio) => {
     return "Cotización personalizada";
   }
   const sufijo = servicio.unidad === "mes" ? "/ mes" : "(pago único)";
-  if (servicio.descuento > 0) {
-    const finalMonto = Math.round(Number(servicio.precio) * (1 - servicio.descuento / 100) * 100) / 100;
-    return `<span class="block text-xs font-normal text-slate-400 line-through">S/ ${Number(servicio.precio).toLocaleString("es-PE")}</span>S/ ${finalMonto.toLocaleString("es-PE")} ${sufijo}`;
+  if (servicio.descuento > 0 && servicio.precioFinal != null && servicio.precioFinal < servicio.precio) {
+    return `<span class="block text-xs font-normal text-slate-400 line-through">S/ ${Number(servicio.precio).toLocaleString("es-PE")}</span>S/ ${Number(servicio.precioFinal).toLocaleString("es-PE")} ${sufijo}`;
   }
   const monto = `S/ ${Number(servicio.precio).toLocaleString("es-PE")}`;
   return servicio.unidad === "mes" ? `Desde ${monto} / mes` : `${monto} (pago único)`;

@@ -357,3 +357,52 @@ if (contactForm) {
     if (contactSuccess) contactSuccess.classList.remove('hidden');
   });
 }
+
+// Muestra el aviso de campaña vigente en la landing según el rango de fechas
+function renderLandingCampaignNotice() {
+  const banner = document.getElementById('campaignBanner');
+  if (!banner || !window.CNJStore) return;
+
+  const activePromos = CNJStore.getPromotions(true);
+  if (!activePromos.length) return;
+
+  const campaign =
+    activePromos.find((p) => /navid/i.test(p.name || '')) || activePromos[0];
+
+  const tagEl = document.getElementById('campaignBannerTag');
+  const titleEl = document.getElementById('campaignBannerTitle');
+  const descEl = document.getElementById('campaignBannerDesc');
+  const datesEl = document.getElementById('campaignBannerDates');
+  const closeBtn = document.getElementById('campaignBannerClose');
+
+  const tagText =
+    campaign.discountType === 'PERCENTAGE' && Number(campaign.discountValue) > 0
+      ? `${campaign.discountValue}% DSCTO`
+      : campaign.discountType === 'FIXED' && Number(campaign.discountValue) > 0
+        ? `S/ ${campaign.discountValue} OFF`
+        : 'Campaña vigente';
+
+  const formatShortDate = (iso) => {
+    if (!iso || typeof iso !== 'string') return '';
+    const parts = iso.split('-');
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+  };
+
+  if (tagEl) tagEl.textContent = tagText;
+  if (titleEl) titleEl.textContent = campaign.name || '';
+  if (descEl) descEl.textContent = campaign.benefitText || campaign.description || '';
+  if (datesEl && campaign.startDate && campaign.endDate) {
+    datesEl.textContent = `Vigente del ${formatShortDate(campaign.startDate)} al ${formatShortDate(campaign.endDate)}`;
+  }
+
+  banner.classList.remove('hidden');
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      banner.classList.add('hidden');
+    });
+  }
+}
+
+renderLandingCampaignNotice();
+

@@ -1,5 +1,5 @@
 /**
- * Módulo de Carrito de Servicios, Ofertas Navideñas y Comprobante de Pago
+ * Módulo de Carrito de Servicios y Comprobante de Pago
  * para CNJ - Integridad Contable. Se integra con CNJStore sin alterar
  * la estructura existente del sitio público.
  */
@@ -8,7 +8,6 @@
   'use strict';
 
   const CART_KEY = 'cnj_cart_items_v1';
-  const PROMO_KEY = 'cnj_cart_promo_v1';
   // Detecta si la página se abrió con Live Server o file:// y apunta al backend en :3000
   const IS_STATIC_PREVIEW =
     window.location.protocol === 'file:' ||
@@ -35,19 +34,6 @@
     updateBadge();
   }
 
-  function getAppliedPromo() {
-    try {
-      return JSON.parse(localStorage.getItem(PROMO_KEY) || 'null');
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function setAppliedPromo(promo) {
-    if (promo) localStorage.setItem(PROMO_KEY, JSON.stringify(promo));
-    else localStorage.removeItem(PROMO_KEY);
-  }
-
   function getServiceById(id) {
     if (window.CNJStore) {
       const found = CNJStore.getServices(false).find((s) => s.id === Number(id));
@@ -61,10 +47,18 @@
     if (!svc) return;
     const items = getCart();
     const existing = items.find((i) => i.id === svc.id);
-    // Aplica el descuento porcentual del servicio si existe
-    const basePrice = Number(svc.price || 0);
-    const discountPercent = Math.min(100, Math.max(0, Number(svc.discountPercent || 0)));
-    const finalPrice = Math.round(basePrice * (1 - discountPercent / 100) * 100) / 100;
+    // Aplica el mejor descuento vigente (propio del servicio o campaña activa en rango de fechas)
+    const pricing = window.CNJStore
+      ? window.CNJStore.getEffectiveServicePricing(svc)
+      : {
+          basePrice: Number(svc.price || 0),
+          finalPrice: Number(svc.price || 0),
+          discountPercent: Math.min(100, Math.max(0, Number(svc.discountPercent || 0))),
+          campaign: null,
+        };
+    const basePrice = pricing.basePrice;
+    const discountPercent = pricing.discountPercent;
+    const finalPrice = pricing.finalPrice;
 
     if (existing) {
       existing.qty += 1;
@@ -399,18 +393,10 @@
     m.classList.remove('flex');
   }
 
-  function calculateTotals(items, promo) {
+  // Calcula el subtotal y total. Los descuentos por servicio ya vienen aplicados en item.price
+  function calculateTotals(items) {
     const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
-    let discount = 0;
-    if (promo && subtotal > 0) {
-      if (promo.discountType === 'PERCENTAGE') {
-        discount = (subtotal * Number(promo.discountValue || 0)) / 100;
-      } else if (promo.discountType === 'FIXED') {
-        discount = Math.min(subtotal, Number(promo.discountValue || 0));
-      }
-    }
-    const total = Math.max(0, subtotal - discount);
-    return { subtotal, discount, total };
+    return { subtotal, total: subtotal };
   }
 
   function renderDrawer() {
@@ -419,7 +405,6 @@
     if (!body || !totalsEl) return;
 
     const items = getCart();
-    const promo = getAppliedPromo();
 
     if (!items.length) {
       body.innerHTML =
@@ -452,29 +437,13 @@
     body.querySelectorAll('[data-qty-inc]').forEach((b) => b.addEventListener('click', () => updateQty(b.dataset.qtyInc, 1)));
     body.querySelectorAll('[data-rm-item]').forEach((b) => b.addEventListener('click', () => removeItem(b.dataset.rmItem)));
 
-    const { subtotal, discount, total } = calculateTotals(items, promo);
+    const { subtotal, total } = calculateTotals(items);
     totalsEl.innerHTML = `
       <div class="flex justify-between"><span>Subtotal:</span><span>${fmtMoney(subtotal)}</span></div>
-      ${
-        promo
-          ? `<div class="flex items-center justify-between text-xs text-emerald-700">
-              <span>Oferta: ${promo.name} <button type="button" id="removePromoBtn" class="ml-1 underline text-red-600">(quitar)</button></span>
-              <span>− ${fmtMoney(discount)}</span>
-            </div>`
-          : ''
-      }
       <div class="flex justify-between border-t border-slate-300 pt-2 text-base font-bold text-navy">
         <span>Total a pagar:</span><span class="text-gold">${fmtMoney(total)}</span>
       </div>
     `;
-
-    const rmPromo = document.getElementById('removePromoBtn');
-    if (rmPromo) {
-      rmPromo.addEventListener('click', () => {
-        setAppliedPromo(null);
-        renderDrawer();
-      });
-    }
   }
 
   function updateCheckoutButtonUI() {
@@ -503,8 +472,8 @@
   }
 
   // Registra el pedido en CNJStore y muestra el comprobante de pago
-  function completeOrderAndShowVoucher({ fullName, email, phone, payMethod, items, promo, paymentId }) {
-    const { subtotal, discount, total } = calculateTotals(items, promo);
+  function completeOrderAndShowVoucher({ fullName, email, phone, payMethod, items, paymentId }) {
+    const { subtotal, total } = calculateTotals(items);
 
     let refCode = `COMP-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
     if (window.CNJStore) {
@@ -514,7 +483,7 @@
         items: items.map((i) => ({ serviceId: i.id, quantity: i.qty })),
         requestType: 'CONTRATACION',
         status: 'Contratado',
-        clientNotes: `Pedido desde carrito. Método: ${payMethod}.${mpNote}${promo ? ' Promoción: ' + promo.name : ''}`,
+        clientNotes: `Pedido desde carrito. Método: ${payMethod}.${mpNote}`,
       });
       if (reqRes.ok) {
         refCode = reqRes.request.referenceCode;
@@ -557,7 +526,6 @@
       </table>
       <div class="mt-4 space-y-1 text-right text-xs">
         <p>Subtotal: <strong>${fmtMoney(subtotal)}</strong></p>
-        ${discount > 0 ? `<p class="text-emerald-700">Descuento (${promo.name}): <strong>− ${fmtMoney(discount)}</strong></p>` : ''}
         <p class="text-base font-bold text-navy">Total: <span class="text-gold">${fmtMoney(total)}</span></p>
       </div>
       <p class="mt-4 rounded-lg bg-emerald-50 p-3 text-center text-xs font-medium text-emerald-800">
@@ -571,7 +539,6 @@
     modal.classList.add('flex');
 
     saveCart([]);
-    setAppliedPromo(null);
     closeDrawer();
   }
 
@@ -588,22 +555,20 @@
     const email = document.getElementById('chkEmail').value.trim();
     const phone = document.getElementById('chkPhone').value.trim();
     const payMethod = document.getElementById('chkPayMethod').value;
-    const promo = getAppliedPromo();
 
     if (payMethod === 'Mercado Pago') {
-      const { total } = calculateTotals(items, promo);
+      const { total } = calculateTotals(items);
       await openMercadoPagoBrick({
         amount: total,
         fullName,
         email,
         phone,
         items,
-        promo,
       });
       return;
     }
 
-    completeOrderAndShowVoucher({ fullName, email, phone, payMethod, items, promo });
+    completeOrderAndShowVoucher({ fullName, email, phone, payMethod, items });
     e.target.reset();
     updateCheckoutButtonUI();
   }
@@ -642,7 +607,7 @@
   }
 
   // Abre el Card Payment Brick de Mercado Pago y procesa el cobro vía Orders API en el backend
-  async function openMercadoPagoBrick({ amount, fullName, email, phone, items, promo }) {
+  async function openMercadoPagoBrick({ amount, fullName, email, phone, items }) {
     const modal = document.getElementById('cnjMpModal');
     const errorEl = document.getElementById('cnjMpError');
     const subtitleEl = document.getElementById('cnjMpSubtitle');
@@ -719,7 +684,6 @@
               phone,
               payMethod: 'Mercado Pago',
               items,
-              promo,
               paymentId: chargeData.payment && chargeData.payment.paymentId,
             });
             const checkoutForm = document.getElementById('cnjCheckoutForm');
@@ -743,58 +707,10 @@
     }
   }
 
-  // Renderizar las 3+ Ofertas de Navidad en productos.html
-  function renderChristmasOffers() {
-    const grid = document.getElementById('christmasOffersGrid');
-    if (!grid || !window.CNJStore) return;
-
-    const promos = CNJStore.getPromotions(true);
-    if (!promos.length) return;
-
-    grid.innerHTML = promos
-      .map((p) => {
-        const tag =
-          p.discountType === 'PERCENTAGE'
-            ? `${p.discountValue}% DSCTO`
-            : p.discountType === 'FIXED'
-            ? `S/ ${p.discountValue} OFF`
-            : 'BENEFICIO NAVIDAD';
-        return `
-          <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-            <div class="relative h-36 overflow-hidden">
-              <img src="${p.image || 'assets/servicios/slider-01.jpg'}" alt="${p.name}" class="h-full w-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent"></div>
-              <span class="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-[11px] font-bold uppercase text-white">${tag}</span>
-              <span class="absolute bottom-2.5 left-3 text-[11px] font-medium text-white/90">Hasta ${p.endDate}</span>
-            </div>
-            <div class="flex flex-1 flex-col p-5">
-              <h3 class="text-base font-bold text-navy">${p.name}</h3>
-              <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-500">${p.description}</p>
-              <button type="button" data-apply-promo="${p.id}" class="mt-4 w-full rounded-full bg-navy py-2 text-xs font-semibold text-white transition hover:bg-gold">
-                Aplicar oferta al carrito
-              </button>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-
-    grid.querySelectorAll('[data-apply-promo]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const promo = promos.find((p) => p.id === Number(btn.dataset.applyPromo));
-        if (promo) {
-          setAppliedPromo(promo);
-          openDrawer();
-        }
-      });
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     injectCartUI();
     updateBadge();
     syncClientUI();
-    renderChristmasOffers();
     updateCheckoutButtonUI();
 
     const payMethodSelect = document.getElementById('chkPayMethod');

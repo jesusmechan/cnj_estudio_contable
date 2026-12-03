@@ -84,6 +84,25 @@
     </nav>
   </header>
 
+  <!-- Aviso dinámico de campaña vigente según rango de fechas -->
+  <div id="campaignBanner" class="hidden border-b border-gold/30 bg-navy text-white" role="region" aria-label="Aviso de campaña vigente">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-[4%] py-3 text-sm">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span id="campaignBannerTag" class="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white"></span>
+        <p class="text-white/95">
+          <strong id="campaignBannerTitle" class="font-semibold text-white"></strong>
+          <span class="mx-1.5 text-white/40">·</span>
+          <span id="campaignBannerDesc" class="text-white/85"></span>
+        </p>
+        <span id="campaignBannerDates" class="text-xs font-medium text-[#dbb84a]"></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="productos.html" class="rounded-full bg-gold px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-gold-700">Ver servicios</a>
+        <button type="button" id="campaignBannerClose" class="text-lg leading-none text-white/70 transition hover:text-white" aria-label="Cerrar aviso">&times;</button>
+      </div>
+    </div>
+  </div>
+
   <section class="relative flex min-h-[72vh] items-center overflow-hidden" id="inicio" aria-label="Portada principal">
     <div class="absolute inset-0">
       <img src="assets/portada.jpg" alt="Equipo profesional de CNJ - Integridad Contable" class="cover__image h-full w-full object-cover object-right">

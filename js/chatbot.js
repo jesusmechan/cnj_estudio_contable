@@ -236,9 +236,22 @@
         <div class="flex w-full flex-col gap-2">
           ${recommendedServices
             .map((svc) => {
-              const basePrice = Number(svc.price || 0);
-              const discount = Math.min(100, Math.max(0, Number(svc.discountPercent || 0)));
-              const finalPrice = Math.round(basePrice * (1 - discount / 100) * 100) / 100;
+              const pricing =
+                window.CNJStore && typeof window.CNJStore.getEffectiveServicePricing === 'function'
+                  ? window.CNJStore.getEffectiveServicePricing(svc)
+                  : {
+                      basePrice: Number(svc.price || 0),
+                      finalPrice:
+                        Math.round(
+                          Number(svc.price || 0) *
+                            (1 - Math.min(100, Math.max(0, Number(svc.discountPercent || 0))) / 100) *
+                            100
+                        ) / 100,
+                      discountPercent: Math.min(100, Math.max(0, Number(svc.discountPercent || 0))),
+                    };
+              const basePrice = pricing.basePrice;
+              const discount = pricing.discountPercent;
+              const finalPrice = pricing.finalPrice;
               return `
                 <article class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
                   <div class="flex items-start justify-between gap-2">
@@ -329,15 +342,21 @@
         body: JSON.stringify({
           message,
           history: chatHistory,
-          catalog: catalog.map((s) => ({
-            id: s.id,
-            name: s.name,
-            category: s.category,
-            price: s.price,
-            discountPercent: s.discountPercent || 0,
-            unit: s.unit || 'mes',
-            description: s.description || '',
-          })),
+          catalog: catalog.map((s) => {
+            const pricing =
+              window.CNJStore && typeof window.CNJStore.getEffectiveServicePricing === 'function'
+                ? window.CNJStore.getEffectiveServicePricing(s)
+                : { basePrice: s.price, discountPercent: s.discountPercent || 0 };
+            return {
+              id: s.id,
+              name: s.name,
+              category: s.category,
+              price: pricing.basePrice,
+              discountPercent: pricing.discountPercent,
+              unit: s.unit || 'mes',
+              description: s.description || '',
+            };
+          }),
         }),
       });
 

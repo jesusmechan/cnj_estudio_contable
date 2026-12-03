@@ -461,7 +461,7 @@
         discountType: 'PERCENTAGE',
         discountValue: 20,
         benefitText: '20% de descuento en Cierre Contable Anual',
-        startDate: `${year}-11-15`,
+        startDate: `${year}-12-01`,
         endDate: `${year}-12-31`,
         serviceIds: [8, 14],
         isActive: true,
@@ -827,7 +827,17 @@
         localStorage.setItem(DB_KEY, JSON.stringify(seed));
         return seed;
       }
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      // Ajusta la fecha de inicio de la campaña navideña base al 1 de diciembre
+      if (parsed && Array.isArray(parsed.promotions)) {
+        const year = new Date().getFullYear();
+        const xmas = parsed.promotions.find((p) => p.id === 1 && p.startDate === `${year}-11-15`);
+        if (xmas) {
+          xmas.startDate = `${year}-12-01`;
+          localStorage.setItem(DB_KEY, JSON.stringify(parsed));
+        }
+      }
+      return parsed;
     } catch (error) {
       const seed = createSeedData();
       return seed;
@@ -1042,6 +1052,58 @@
     if (!onlyActiveAndValid) return db.promotions.slice();
     const todayStr = formatDateISO(new Date());
     return db.promotions.filter((p) => p.isActive && p.startDate <= todayStr && p.endDate >= todayStr);
+  }
+
+  // Calcula el precio efectivo de un servicio considerando su descuento propio y las campañas vigentes
+  function getEffectiveServicePricing(service) {
+    const basePrice = Number((service && service.price) || 0);
+    if (!service || service.pricingMode === 'QUOTE' || basePrice <= 0) {
+      return {
+        basePrice,
+        finalPrice: basePrice,
+        discountPercent: 0,
+        discountAmount: 0,
+        campaign: null,
+      };
+    }
+
+    const ownPercent = Math.min(100, Math.max(0, Number(service.discountPercent || 0)));
+    let bestPrice = Math.round(basePrice * (1 - ownPercent / 100) * 100) / 100;
+    let bestCampaign = null;
+
+    const activePromos = getPromotions(true);
+    activePromos.forEach((promo) => {
+      const ids = Array.isArray(promo.serviceIds) ? promo.serviceIds.map(Number) : [];
+      if (!ids.includes(Number(service.id))) return;
+
+      let candidate = basePrice;
+      if (promo.discountType === 'PERCENTAGE') {
+        const pct = Math.min(100, Math.max(0, Number(promo.discountValue || 0)));
+        candidate = Math.round(basePrice * (1 - pct / 100) * 100) / 100;
+      } else if (promo.discountType === 'FIXED') {
+        const off = Math.max(0, Number(promo.discountValue || 0));
+        candidate = Math.round(Math.max(0, basePrice - off) * 100) / 100;
+      } else {
+        return;
+      }
+
+      if (candidate < bestPrice) {
+        bestPrice = candidate;
+        bestCampaign = promo;
+      }
+    });
+
+    const discountAmount = Math.round(Math.max(0, basePrice - bestPrice) * 100) / 100;
+    const discountPercent =
+      discountAmount > 0 ? Math.round((discountAmount / basePrice) * 100) : 0;
+
+    return {
+      basePrice,
+      finalPrice: bestPrice,
+      discountPercent,
+      discountAmount,
+      campaign: bestCampaign,
+    };
   }
 
   function savePromotion(promoData) {
@@ -1361,6 +1423,7 @@
     saveService,
     toggleServiceStatus,
     getPromotions,
+    getEffectiveServicePricing,
     savePromotion,
     togglePromotionStatus,
     getClients,

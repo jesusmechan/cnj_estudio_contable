@@ -164,12 +164,12 @@
 
   // Estado y utilidades de paginación reutilizable para todos los CRUDs
   const paginationState = {
-    services: { page: 1, pageSize: 5 },
-    clients: { page: 1, pageSize: 5 },
-    requests: { page: 1, pageSize: 5 },
-    promotions: { page: 1, pageSize: 4 },
-    receipts: { page: 1, pageSize: 5 },
-    expenses: { page: 1, pageSize: 5 },
+    services: { page: 1, pageSize: 10 },
+    clients: { page: 1, pageSize: 10 },
+    requests: { page: 1, pageSize: 10 },
+    promotions: { page: 1, pageSize: 6 },
+    receipts: { page: 1, pageSize: 10 },
+    expenses: { page: 1, pageSize: 10 },
   };
 
   function paginate(items, key) {
@@ -336,7 +336,7 @@
       services: { kicker: 'Operaciones', title: 'Servicios contables', subtitle: 'Administra el catálogo público, modalidades de precio y disponibilidad.' },
       clients: { kicker: 'Operaciones', title: 'Clientes', subtitle: 'Directorio de clientes e historial de solicitudes contratadas.' },
       requests: { kicker: 'Operaciones', title: 'Solicitudes', subtitle: 'Bandeja de cotizaciones y contrataciones enviadas desde el sitio web.' },
-      promotions: { kicker: 'Operaciones', title: 'Promociones', subtitle: 'Campañas vigentes y beneficios comerciales visibles para clientes.' },
+      promotions: { kicker: 'Operaciones', title: 'Promociones', subtitle: 'Campañas con vigencia por fechas. Gestión interna, no se aplican en el carrito público.' },
       receipts: { kicker: 'Finanzas', title: 'Comprobantes de pago', subtitle: 'Validación de constancias adjuntadas y control de ingresos.' },
       expenses: { kicker: 'Finanzas', title: 'Gastos operativos', subtitle: 'Registro mensual de egresos del estudio contable.' },
       reports: { kicker: 'Finanzas', title: 'Reportes estadísticos', subtitle: 'Indicadores de ventas, gastos y ranking de servicios contratados.' },
@@ -1236,7 +1236,7 @@
                     >
                     <span class="min-w-0 flex-1">
                       <span class="block truncate text-xs font-semibold text-navy">${s.name}</span>
-                      <span class="block text-[11px] text-slate-500">${s.category} · ${fmtMoney(s.price)}</span>
+                      <span class="block text-[11px] text-slate-500">${s.category} · ${formatMoney(s.price)}</span>
                     </span>
                   </label>
                 `;

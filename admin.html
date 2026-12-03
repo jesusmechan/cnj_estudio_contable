@@ -37,6 +37,88 @@
     };
   </script>
   <style>
+    /* Mejora visual uniforme para todas las tablas del panel administrativo */
+    #adminContent table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+    }
+
+    #adminContent table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 1.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    #adminContent table tbody tr {
+      transition: background-color 150ms ease;
+    }
+
+    #adminContent table tbody tr:nth-child(even) {
+      background-color: #fcfdff;
+    }
+
+    #adminContent table tbody tr:hover {
+      background-color: #f1f5f9 !important;
+    }
+
+    #adminContent table tbody td {
+      padding: 1.05rem 1.35rem;
+      vertical-align: middle;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+    }
+
+    #adminContent table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Botones de acción tipo chip en la columna de acciones */
+    #adminContent table tbody td:last-child button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.5rem;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none !important;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+
+    #adminContent table tbody td:last-child button:hover {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    /* Scrollbar sutil para contenedores de tablas */
+    #adminContent .overflow-x-auto::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    #adminContent .overflow-x-auto::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    #adminContent .overflow-x-auto::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; }
@@ -173,7 +255,7 @@
     </header>
 
     <!-- Contenido principal -->
-    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <main class="w-full px-4 py-6 sm:px-6 lg:px-8">
       <div id="adminPageHeader" class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div class="min-w-0">
           <p id="adminSectionKicker" class="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Dashboard</p>
