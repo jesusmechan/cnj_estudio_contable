@@ -85,7 +85,7 @@
     }
 
     /* Botones de acción tipo chip en la columna de acciones */
-    #adminContent table tbody td:last-child button {
+    #adminContent table tbody td:last-child button:not(.bg-primary) {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
@@ -99,7 +99,7 @@
       transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
     }
 
-    #adminContent table tbody td:last-child button:hover {
+    #adminContent table tbody td:last-child button:not(.bg-primary):hover {
       background-color: #f8fafc;
       border-color: #cbd5e1;
       transform: translateY(-1px);
