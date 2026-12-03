@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrativo | CNJ - Integridad Contable</title>
+  <link rel="icon" type="image/png" href="assets/logo3.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0f172a",
+            "primary-hover": "#1e293b",
+            navy: "#0f172a",
+            surface: "#f8fafc",
+            line: "#e2e8f0",
+            muted: "#64748b",
+            danger: "#dc2626",
+            "danger-soft": "#fef2f2",
+            "danger-hover": "#fee2e2",
+            ok: "#047857",
+            "ok-soft": "#ecfdf5",
+            warn: "#b45309",
+            "warn-soft": "#fffbeb",
+            info: "#0369a1",
+            "info-soft": "#f0f9ff",
+          },
+          fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+        },
+      },
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      #adminShell { padding-left: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-dvh bg-surface font-sans text-slate-800 antialiased">
+  <div id="adminShell" class="min-h-dvh min-w-0 bg-surface lg:pl-60">
+    <!-- Backdrop móvil -->
+    <div id="sidebarBackdrop" class="no-print fixed inset-0 z-30 hidden bg-slate-900/30 lg:hidden"></div>
+
+    <!-- Sidebar blanco exacto a AppShell.jsx -->
+    <aside id="adminSidebar" class="no-print fixed inset-y-0 left-0 z-40 flex w-60 -translate-x-full flex-col border-r border-line bg-white transition-transform lg:translate-x-0">
+      <div class="flex items-start justify-between gap-2 border-b border-line px-4 py-4">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Gestión Contable</p>
+          <p class="mt-0.5 text-sm font-semibold text-navy">CNJ Integridad Contable</p>
+        </div>
+        <button type="button" id="sidebarCollapseBtn" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100" title="Ocultar menú">
+          <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 9l-3 3 3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4" id="adminNav">
+        <div class="mb-2" data-group="general">
+          <button type="button" data-group-toggle="general" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-slate-50" aria-expanded="true">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">General</span>
+            <svg class="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="mt-0.5 space-y-0.5" data-group-items="general">
+            <button type="button" data-section="dashboard" class="admin-nav-btn flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <span>Inicio</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-2" data-group="operaciones">
+          <button type="button" data-group-toggle="operaciones" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-slate-50" aria-expanded="true">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Operaciones</span>
+            <svg class="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="mt-0.5 space-y-0.5" data-group-items="operaciones">
+            <button type="button" data-section="services" class="admin-nav-btn flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>Servicios</span>
+            </button>
+            <button type="button" data-section="clients" class="admin-nav-btn flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Clientes</span>
+            </button>
+            <button type="button" data-section="requests" class="admin-nav-btn flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
+              <span>Solicitudes</span>
+            </button>
+            <button type="button" data-section="promotions" class="admin-nav-btn flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+              <span>Promociones</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-2" data-group="finanzas">
+          <button type="button" data-group-toggle="finanzas" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-slate-50" aria-expanded="true">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Finanzas</span>
+            <svg class="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="mt-0.5 space-y-0.5" data-group-items="finanzas">
+            <button type="button" data-section="receipts" class="admin-nav-btn flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Comprobantes</span>
+            </button>
+            <button type="button" data-section="expenses" class="admin-nav-btn flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 10v1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Gastos</span>
+            </button>
+            <button type="button" data-section="reports" class="admin-nav-btn flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Reportes</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="border-t border-line px-3 py-3">
+        <a href="index.html" class="block rounded-lg px-2 py-1.5 hover:bg-slate-100">
+          <p id="sidebarUserName" class="truncate text-sm font-medium text-navy">Administrador</p>
+          <p class="text-xs text-muted">Ir al sitio cliente ↗</p>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Header superior blanco exacto a AppShell.jsx -->
+    <header class="no-print sticky top-0 z-20 border-b border-line bg-white">
+      <div class="flex items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 md:px-6">
+        <button type="button" id="sidebarToggle" class="shrink-0 rounded-lg border border-line p-2 text-slate-600 hover:bg-slate-50 lg:hidden" title="Mostrar menú">
+          <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <p id="headerCurrentDate" class="hidden min-w-0 capitalize text-sm text-muted xl:block"></p>
+
+        <form id="globalSearchForm" class="relative mx-auto hidden min-w-0 max-w-xl flex-1 md:block">
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+          <input type="search" id="globalSearchInput" placeholder="Buscar solicitud, cliente o servicio..." class="w-full rounded-full bg-slate-100 py-2 pl-10 pr-4 text-sm text-slate-800 outline-none focus:bg-slate-100/80">
+        </form>
+
+        <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+          <!-- Notificaciones -->
+          <div class="relative" id="notifWrap">
+            <button type="button" id="notifBtn" class="relative inline-flex rounded-full p-2 text-slate-500 hover:bg-slate-100" title="Notificaciones">
+              <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span id="notifBadge" class="hidden absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-semibold leading-4 text-white">0</span>
+            </button>
+            <div id="notifMenu" class="hidden absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-line bg-white shadow-lg">
+              <div class="flex items-center justify-between border-b border-line px-3 py-2">
+                <p class="text-sm font-semibold text-navy">Notificaciones</p>
+                <span class="text-xs text-muted">Pendientes</span>
+              </div>
+              <div id="notifList" class="max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <div class="hidden text-right lg:block">
+            <p id="adminUserLabel" class="max-w-36 truncate text-sm font-medium text-navy"></p>
+            <p class="text-xs text-muted">Administrador</p>
+          </div>
+          <div id="adminAvatar" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-200 text-xs font-semibold text-navy">AD</div>
+          <button type="button" id="logoutBtn" title="Cerrar sesión" class="rounded-full p-2 text-slate-500 hover:bg-slate-100">
+            <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <div id="adminPageHeader" class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="min-w-0">
+          <p id="adminSectionKicker" class="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Dashboard</p>
+          <h1 id="adminSectionTitle" class="text-2xl font-bold tracking-tight text-navy sm:text-3xl">Inicio</h1>
+          <p id="adminSectionSubtitle" class="mt-2 max-w-2xl text-sm text-muted"></p>
+        </div>
+        <div id="adminHeaderActions" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+      <div id="adminContent"></div>
+    </main>
+  </div>
+
+  <!-- Modal estilo ui.jsx -->
+  <div id="adminModal" class="no-print fixed inset-0 z-50 hidden place-items-end bg-slate-900/40 p-0 sm:place-items-center sm:p-4">
+    <div class="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-xl bg-white shadow-lg sm:rounded-xl">
+      <div class="flex shrink-0 items-start justify-between gap-3 border-b border-line px-4 py-4 sm:px-6">
+        <h2 id="adminModalTitle" class="min-w-0 text-base font-semibold text-navy sm:text-lg">Detalle</h2>
+        <button type="button" id="adminModalClose" class="shrink-0 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-surface">Cerrar</button>
+      </div>
+      <div id="adminModalBody" class="overflow-y-auto px-4 py-4 sm:px-6 sm:py-5"></div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

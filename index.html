@@ -45,11 +45,11 @@
 
   <header class="header sticky top-0 z-50 border-b border-transparent bg-white/95 backdrop-blur">
     <nav class="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-[4%] py-3">
-      <a href="index.html" class="flex min-w-0 items-center gap-3">
+      <a href="index.html" class="flex shrink-0 items-center gap-3">
         <img src="assets/logo3.png" alt="Logo CNJ Integridad Contable" class="h-12 w-12 rounded-lg object-contain">
         <span class="min-w-0">
-          <span class="block truncate font-bold text-navy">CNJ - Integridad Contable</span>
-          <span class="hidden text-xs tracking-wide text-slate-500 sm:block">Confianza y Precisión</span>
+          <span class="block font-bold leading-tight text-navy">CNJ - <span class="whitespace-nowrap">Integridad Contable</span></span>
+          <span class="hidden whitespace-nowrap text-xs tracking-wide text-slate-500 sm:block">Confianza y Precisión</span>
         </span>
       </a>
 
@@ -69,6 +69,17 @@
         <a href="#clientes" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Clientes</a>
         <a href="#contacto" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Contacto</a>
         <a href="#contacto" class="mt-1 inline-flex items-center justify-center rounded-full bg-gold px-5 py-2 text-sm font-semibold text-white transition hover:bg-gold-700 xl:mt-0">Contáctenos</a>
+        <div class="mt-2 flex items-center gap-2 xl:mt-0">
+          <!-- Nombre del cliente logueado (se muestra solo con sesión activa) -->
+          <span id="cnjClientNameChip" class="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-navy" title="Cliente conectado">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
+            <span class="js-client-name max-w-[120px] truncate"></span>
+          </span>
+          <button type="button" data-open-cart class="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy transition hover:border-gold hover:text-gold" aria-label="Abrir carrito de servicios" title="Carrito de servicios">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span class="js-cart-badge hidden absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-white">0</span>
+          </button>
+        </div>
       </div>
     </nav>
   </header>
@@ -320,6 +331,10 @@
               <strong class="block text-navy">Respuesta</strong>
               <span class="text-sm text-slate-500">Te contactamos en un plazo de 24 horas hábiles.</span>
             </li>
+            <li class="border-l-4 border-gold pl-4">
+              <strong class="block text-navy">Persona encargada de atención</strong>
+              <span class="text-sm text-slate-500">CPC Jesús Mechan Gonzales — Atención al Cliente y Cotizaciones</span>
+            </li>
           </ul>
         </aside>
 
@@ -409,6 +424,25 @@
     </div>
   </section>
 
+  <section class="bg-[#f6f4ef] py-16" id="sucursales">
+    <div class="mx-auto max-w-6xl px-[4%]">
+      <div class="section-header mb-10 text-center">
+        <span class="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-gold">Ubicación</span>
+        <h2 class="text-3xl font-bold text-navy">Mapa de Sucursal</h2>
+        <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-500">Av. Javier Prado Oeste 757, San Isidro, Lima · Lunes a viernes de 9:00 a 18:00</p>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <iframe
+          title="Mapa de Sucursal CNJ Integridad Contable"
+          src="https://www.google.com/maps?q=Av.+Javier+Prado+Oeste+757+San+Isidro+Lima+Peru&output=embed"
+          class="h-[360px] w-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
   <footer class="relative border-t border-slate-200 bg-white pt-16">
     <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-[#dbb84a] to-transparent"></div>
     <div class="mx-auto grid max-w-6xl gap-10 px-[4%] pb-10 lg:grid-cols-3">
@@ -484,6 +518,9 @@
     </svg>
   </a>
 
+  <script src="js/store.js"></script>
   <script src="js/main.js?v=11"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/chatbot.js"></script>
 </body>
 </html>

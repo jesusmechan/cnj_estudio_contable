@@ -49,11 +49,11 @@
 
   <header class="header sticky top-0 z-50 border-b border-transparent bg-white/95 backdrop-blur">
     <nav class="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-[4%] py-3">
-      <a href="index.html" class="flex min-w-0 items-center gap-3">
+      <a href="index.html" class="flex shrink-0 items-center gap-3">
         <img src="assets/logo3.png" alt="Logo CNJ Integridad Contable" class="h-12 w-12 rounded-lg object-contain">
         <span class="min-w-0">
-          <span class="block truncate font-bold text-navy">CNJ - Integridad Contable</span>
-          <span class="hidden text-xs tracking-wide text-slate-500 sm:block">Confianza y Precisión</span>
+          <span class="block font-bold leading-tight text-navy">CNJ - <span class="whitespace-nowrap">Integridad Contable</span></span>
+          <span class="hidden whitespace-nowrap text-xs tracking-wide text-slate-500 sm:block">Confianza y Precisión</span>
         </span>
       </a>
 
@@ -73,6 +73,17 @@
         <a href="index.html#clientes" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Clientes</a>
         <a href="index.html#contacto" class="nav-link rounded-lg px-3 py-2 text-sm font-medium xl:px-0 xl:py-0">Contacto</a>
         <a href="index.html#contacto" class="mt-1 inline-flex items-center justify-center rounded-full bg-gold px-5 py-2 text-sm font-semibold text-white transition hover:bg-gold-700 xl:mt-0">Contáctenos</a>
+        <div class="mt-2 flex items-center gap-2 xl:mt-0">
+          <!-- Nombre del cliente logueado (se muestra solo con sesión activa) -->
+          <span id="cnjClientNameChip" class="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-navy" title="Cliente conectado">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
+            <span class="js-client-name max-w-[120px] truncate"></span>
+          </span>
+          <button type="button" data-open-cart class="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy transition hover:border-gold hover:text-gold" aria-label="Abrir carrito de servicios" title="Carrito de servicios">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span class="js-cart-badge hidden absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-white">0</span>
+          </button>
+        </div>
       </div>
     </nav>
   </header>
@@ -85,6 +96,17 @@
     <button type="button" id="sliderNext" class="slider-arrow slider-arrow--next" aria-label="Siguiente">›</button>
     <div class="slider-dots-wrap">
       <div id="sliderDots" class="slider-dots"></div>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 border-b border-slate-200" id="ofertas">
+    <div class="mx-auto max-w-6xl px-[4%]">
+      <div class="mb-8 text-center">
+        <span class="mb-2 inline-block text-xs font-semibold uppercase tracking-wider text-gold">Campaña Navideña</span>
+        <h2 class="text-2xl font-bold text-navy md:text-3xl">Ofertas y descuentos vigentes</h2>
+        <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-500">Aplica cualquiera de nuestras ofertas especiales directamente en tu carrito de servicios.</p>
+      </div>
+      <div id="christmasOffersGrid" class="grid gap-6 md:grid-cols-3"></div>
     </div>
   </section>
 
@@ -207,7 +229,10 @@
     </svg>
   </a>
 
+  <script src="js/store.js"></script>
   <script src="js/main.js?v=11"></script>
   <script src="js/productos.js?v=15"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/chatbot.js"></script>
 </body>
 </html>

@@ -1,2 +1,6 @@
 # Documentación técnica personal (no versionar)
 #DOCUMENTACION-TECNICA.md
+
+# Variables de entorno (no versionar credenciales)
+.env
+
