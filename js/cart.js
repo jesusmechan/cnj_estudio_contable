@@ -380,11 +380,15 @@
     renderDrawer();
     document.getElementById('cnjCartBackdrop').classList.remove('hidden');
     document.getElementById('cnjCartDrawer').classList.remove('translate-x-full');
+    // Notifica a otros widgets (como el chatbot) que el carrito se abrió
+    window.dispatchEvent(new CustomEvent('cnj:cart-toggle', { detail: { open: true } }));
   }
 
   function closeDrawer() {
     document.getElementById('cnjCartBackdrop').classList.add('hidden');
     document.getElementById('cnjCartDrawer').classList.add('translate-x-full');
+    // Notifica a otros widgets que el carrito se cerró
+    window.dispatchEvent(new CustomEvent('cnj:cart-toggle', { detail: { open: false } }));
   }
 
   function closeVoucher() {

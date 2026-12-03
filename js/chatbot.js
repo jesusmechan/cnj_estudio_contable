@@ -92,7 +92,7 @@
         type="button"
         aria-label="Abrir asesor virtual de servicios"
         aria-expanded="false"
-        class="fixed bottom-5 left-5 z-50 flex items-center gap-2.5 rounded-full border-2 border-gold bg-navy px-4 py-3 text-sm font-semibold text-white shadow-xl transition hover:scale-105 hover:bg-[#1c2938]"
+        class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full border-2 border-gold bg-navy px-4 py-3 text-sm font-semibold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[#1c2938]"
       >
         <span class="relative flex h-2.5 w-2.5">
           <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
@@ -108,7 +108,7 @@
       <section
         id="cnjChatWindow"
         aria-label="Asesor Virtual CNJ"
-        class="fixed bottom-20 left-5 z-50 hidden w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        class="fixed bottom-20 right-5 z-40 hidden w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
       >
         <header class="flex items-center justify-between bg-navy px-4 py-3 text-white">
           <div class="flex items-center gap-2.5">
@@ -170,6 +170,13 @@
     `;
 
     document.body.appendChild(root);
+
+    // Eleva el botón "Volver al inicio" para evitar que se superponga con el chatbot a la derecha
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) {
+      backToTop.classList.remove('bottom-5', 'z-50');
+      backToTop.classList.add('bottom-20', 'z-30');
+    }
 
     // Mensaje de bienvenida inicial
     appendBotMessage(
@@ -402,12 +409,31 @@
     }
   }
 
+  // Oculta suavemente el botón del chatbot cuando el carrito lateral está abierto
+  function setHiddenByCart(isCartOpen) {
+    const toggle = document.getElementById('cnjChatToggle');
+    if (isCartOpen && isOpen) {
+      setOpenState(false);
+    }
+    if (toggle) {
+      toggle.classList.toggle('opacity-0', isCartOpen);
+      toggle.classList.toggle('translate-x-6', isCartOpen);
+      toggle.classList.toggle('pointer-events-none', isCartOpen);
+      toggle.setAttribute('aria-hidden', String(isCartOpen));
+      toggle.tabIndex = isCartOpen ? -1 : 0;
+    }
+  }
+
   function bindEvents() {
     const toggleBtn = document.getElementById('cnjChatToggle');
     const closeBtn = document.getElementById('cnjChatClose');
     const openCartBtn = document.getElementById('cnjChatOpenCart');
     const form = document.getElementById('cnjChatForm');
     const messagesContainer = document.getElementById('cnjChatMessages');
+
+    window.addEventListener('cnj:cart-toggle', (e) => {
+      setHiddenByCart(Boolean(e.detail && e.detail.open));
+    });
 
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => setOpenState(!isOpen));
